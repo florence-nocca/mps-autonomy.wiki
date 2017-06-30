@@ -6,7 +6,7 @@ For each country included in our analysis, we download a database in JSON format
 ## Checking the validity of each Twitter account
 Then we check each Twitter account to ensure it is the one currently used by each MP. First, we create a list of urls (https://twitter.com/_account_handle_) that we write into a new file (see above an example with the Italian case):
 
-` cat italian_mps_accounts.csv | awk -F, {print https://twitter.com/} > italian_urls`
+` cat italian_mps_accounts.csv | awk -F, '{print "https://twitter.com/"$2}' > italian_urls`
 
 * [`url_exists.sh`](https://github.com/florence-nocca/mps-autonomy/blob/master/retrieve-tweets/url_exists.sh)
 
@@ -16,7 +16,7 @@ Using `bash`, we test the validity of each Twitter url by sending a request with
 
 We then write in a new file the urls that exist
 
-`cat urls_check | grep "does not exist" > italian_urls`
+`cat urls_check | grep "exists" > italian_urls`
 
 * [`url_opener.sh`](https://github.com/florence-nocca/mps-autonomy/blob/master/retrieve-tweets/url_opener.sh)
 
